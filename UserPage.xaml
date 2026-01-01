@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="VehicleTracker.UserPage"
+             Title="Driver Profile"
+             BackgroundColor="#1c1c1e">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="20">
+
+            <Frame BackgroundColor="#2c2c2e" BorderColor="#3a3a3c" CornerRadius="10">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="DRIVER SETTINGS" TextColor="#007AFF" FontAttributes="Bold" FontSize="12"/>
+
+                    <Label Text="Driver Name" TextColor="Gray" FontSize="12"/>
+                    <Entry x:Name="NameEntry" 
+                           Placeholder="Enter Name" 
+                           TextColor="White" 
+                           PlaceholderColor="#555"
+                           BackgroundColor="#1c1c1e"/>
+
+                    <Label Text="Vehicle ID" TextColor="Gray" FontSize="12"/>
+                    <Entry x:Name="VehicleEntry" 
+                           Placeholder="e.g. V-8842" 
+                           TextColor="White" 
+                           PlaceholderColor="#555"
+                           BackgroundColor="#1c1c1e"/>
+
+                    <Button Text="SAVE CHANGES" 
+                            Clicked="OnSaveClicked" 
+                            BackgroundColor="#007AFF" 
+                            TextColor="White" 
+                            FontAttributes="Bold"
+                            Margin="0,10,0,0"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Label Text="LOCAL TRIP HISTORY" TextColor="White" FontAttributes="Bold" Margin="0,10,0,0"/>
+
+            <CollectionView x:Name="HistoryList" HeightRequest="400">
+
+                <CollectionView.EmptyView>
+                    <Label Text="No trips saved yet." TextColor="Gray" HorizontalOptions="Center" Margin="0,20,0,0"/>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame BackgroundColor="#252525" BorderColor="Transparent" Padding="15" Margin="0,5">
+                            <Grid ColumnDefinitions="*, *">
+
+                                <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                    <Label Text="{Binding Timestamp, StringFormat='{0:MMM dd, HH:mm}'}" 
+                                           TextColor="White" 
+                                           FontAttributes="Bold"/>
+
+                                    <Label Text="{Binding TripId, StringFormat='ID: {0}'}" 
+                                           TextColor="#007AFF" 
+                                           FontSize="12"/>
+                                </VerticalStackLayout>
+
+                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" HorizontalOptions="End">
+                                    <Label Text="{Binding Address}" 
+                                           TextColor="Gray" 
+                                           FontSize="11" 
+                                           LineBreakMode="TailTruncation"
+                                           MaxLines="2"
+                                           HorizontalTextAlignment="End"/>
+                                </VerticalStackLayout>
+
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
